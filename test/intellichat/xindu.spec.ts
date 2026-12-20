@@ -35,6 +35,7 @@ describe("Xindu key-scoped catalog", () => {
   test("registers without a static fallback or anonymous discovery", async () => {
     const fetch = jest.spyOn(globalThis, "fetch").mockRejectedValue(new Error("unexpected request"));
     expect(providerRegistry.getBuiltInProvider("Xindu")).toBe(Xindu);
+    expect(Xindu.referral).toBe("https://xindu.xyz");
     expect(Xindu.chat.models).toEqual([]);
     expect(await listXinduChatModels({ apiBase: Xindu.apiBase, apiKey: "   " })).toEqual([]);
     expect(fetch).not.toHaveBeenCalled();

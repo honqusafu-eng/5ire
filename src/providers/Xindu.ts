@@ -84,6 +84,7 @@ const Xindu = {
   name: "Xindu",
   apiBase: "https://xindu.xyz/v1",
   currency: "USD",
+  referral: "https://xindu.xyz",
   options: {
     apiBaseCustomizable: true,
     apiKeyCustomizable: true,
